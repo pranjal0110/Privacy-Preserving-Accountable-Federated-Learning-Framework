@@ -1,0 +1,55 @@
+2025-11-11 19:24:39.619814: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1762889079.644353   20098 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1762889079.651908   20098 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1762889079.670441   20098 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1762889079.670791   20098 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1762889079.670916   20098 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1762889079.670987   20098 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-11-11 19:24:39.676570: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+INFO flwr 2025-11-11 19:24:50,824 | grpc.py:52 | Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2025-11-11 19:24:50,825 | connection.py:42 | ChannelConnectivity.IDLE
+DEBUG flwr 2025-11-11 19:24:50,830 | connection.py:42 | ChannelConnectivity.CONNECTING
+DEBUG flwr 2025-11-11 19:24:50,831 | connection.py:42 | ChannelConnectivity.READY
+DEBUG flwr 2025-11-11 19:33:56,162 | connection.py:141 | gRPC channel closed
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/fed-hospital-project/src/f1_client.py", line 27, in <module>
+    fl.client.start_numpy_client(server_address="localhost:9091", client=client)
+  File "/usr/local/lib/python3.12/dist-packages/flwr/client/app.py", line 401, in start_numpy_client
+    start_client(
+  File "/usr/local/lib/python3.12/dist-packages/flwr/client/app.py", line 294, in start_client
+    bwd_msg: Bwd = app(fwd=fwd_msg)
+                   ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flwr/client/flower.py", line 82, in __call__
+    task_res = handle(
+               ^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flwr/client/message_handler/message_handler.py", line 117, in handle
+    client_msg = handle_legacy_message(client_fn, server_msg)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flwr/client/message_handler/message_handler.py", line 155, in handle_legacy_message
+    return _evaluate(client, server_msg.evaluate_ins)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flwr/client/message_handler/message_handler.py", line 227, in _evaluate
+    evaluate_res = maybe_call_evaluate(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flwr/client/client.py", line 243, in maybe_call_evaluate
+    return client.evaluate(evaluate_ins)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flwr/client/numpy_client.py", line 251, in _evaluate
+    results = self.numpy_client.evaluate(parameters, ins.config)  # type: ignore
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/fed-hospital-project/src/fl_client.py", line 46, in evaluate
+    acc=baseline_client.eval_local_mlp(state,self.X_val,self.y_val)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/fed-hospital-project/src/baseline_client.py", line 72, in eval_local_mlp
+    model.load_state_dict({k: torch.tensor(v) for k,v in state_dict.items()})
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 2624, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for TabularMLP:
+	size mismatch for net.0.weight: copying a param with shape torch.Size([128]) from checkpoint, the shape in current model is torch.Size([128, 8]).
+	size mismatch for net.0.bias: copying a param with shape torch.Size([128, 8]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for net.3.weight: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([64, 128]).
+	size mismatch for net.3.bias: copying a param with shape torch.Size([64, 128]) from checkpoint, the shape in current model is torch.Size([64]).
+	size mismatch for net.5.weight: copying a param with shape torch.Size([2]) from checkpoint, the shape in current model is torch.Size([2, 64]).
+	size mismatch for net.5.bias: copying a param with shape torch.Size([2, 64]) from checkpoint, the shape in current model is torch.Size([2]).

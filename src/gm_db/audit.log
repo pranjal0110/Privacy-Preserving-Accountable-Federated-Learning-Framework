@@ -1,0 +1,3 @@
+{"action": "register", "cid": "hospital1"}
+{"action": "register", "cid": "hospital2"}
+{"action": "open", "cid": "hospital2", "status": "UNMASKED"}

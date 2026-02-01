@@ -1,0 +1,14 @@
+2025-11-11 19:11:17.719830: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1762888277.790655   16664 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1762888277.808218   16664 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1762888277.852143   16664 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1762888277.852470   16664 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1762888277.852548   16664 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1762888277.852601   16664 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-11-11 19:11:17.865233: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+INFO flwr 2025-11-11 19:11:34,663 | grpc.py:52 | Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2025-11-11 19:11:34,666 | connection.py:42 | ChannelConnectivity.IDLE
+DEBUG flwr 2025-11-11 19:11:34,667 | connection.py:42 | ChannelConnectivity.CONNECTING
+DEBUG flwr 2025-11-11 19:11:34,669 | connection.py:42 | ChannelConnectivity.READY
